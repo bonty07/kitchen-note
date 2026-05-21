@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提供順並び替えクイズ</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<a href="index.html#check" class="top-button">← 戻る</a>
+
+<h1>並び替えクイズ</h1>
+
+<div class="quiz-container">
+  <!-- 開始画面 -->
+  <div id="start-screen" class="quiz-start-card">
+    <h2>並び替えクイズ</h2>
+    <div class="start-description">
+      <p class="start-text"></p>
+        表示されるオーダーを<br>
+       <span class="highlight-text">提供すべき順序通り</span>に<br>
+        並べ替えてください。
+      </p>
+      <p class="sub-text">
+        提供順序が同じメニューは順不同でOKです。
+      </p>
+    </div>
+    <button class="btn-quiz" onclick="startQuiz()">クイズを開始</button>
+  </div>
+
+  <!-- クイズ実行画面（ここが消えていました） -->
+  <div id="quiz-screen">
+    <p class="quiz-hint">【長押しスクロールで並べ替えできます】</p>
+    <ul class="sortable-list" id="sortable-list"></ul>
+    
+    <button id="check-btn" class="btn-quiz" onclick="checkAnswer()">回答を確認する</button>
+    
+    <div id="result-message"></div>
+
+    <div id="answer-display">
+      <p class="answer-label">--- 正解の順序（例） ---</p>
+      <div id="answer-list"></div>
+      <p class="answer-note">※同じ優先度のメニューは順不同でOK</p>
+    </div>
+
+    <button id="show-ans-btn" class="btn-quiz btn-quiz-secondary hidden" onclick="toggleAnswer()">正解の例を見る</button>
+    <button id="retry-btn" class="btn-quiz btn-quiz-secondary hidden" onclick="startQuiz()">新しい問題に挑戦</button>
+  </div>
+</div>
+
+<script>
+  const itemPool = [
+    { name: "麺系(お湯のみ)", p: 1 },
+    { name: "ソーセージ(解凍のみ)", p: 2 }, { name: "ベーコン(解凍のみ)", p: 2 }, { name: "チャンジャ(解凍のみ)", p: 2 },
+    { name: "チャンジャ", p: 3 }, { name: "キムチ盛り", p: 3 }, { name: "ナムル盛り", p: 3 }, { name: "サラダ", p: 3 }, { name: "サンチュ", p: 3 }, { name: "豆もやし", p: 3 },
+    { name: "ファミリーセット", p: 4 }, { name: "バラエティセット", p: 4 }, { name: "ホルモンセット", p: 4 },
+    { name: "タン塩", p: 5 }, { name: "ネギタン", p: 5 },
+    { name: "カルビ", p: 6 }, { name: "ロース", p: 6 }, { name: "ハラミ", p: 6 }, { name: "豚ロース", p: 6 }, { name: "中落ち", p: 6 }, { name: "上カル", p: 6 },
+    { name: "ホルモン", p: 7 }, { name: "レバー", p: 7 }, { name: "ミノ", p: 7 }, { name: "コブクロ", p: 7 }, { name: "ソーセージ", p: 7 }, { name: "ベーコン", p: 7 },
+    { name: "海鮮焼き", p: 8 }, { name: "チヂミ", p: 8 }, { name: "おかゆ", p: 8 },
+    { name: "石焼きビビンバ", p: 9 }, { name: "クッパ", p: 9 }, { name: "わかめスープ", p: 9 }, { name: "たまごスープ", p: 9 }, { name: "冷麺(仕上げ)", p: 9 }, { name: "温麺(仕上げ)", p: 9 },
+    { name: "バニラアイス", p: 10 }, { name: "カシスシャーベット", p: 10 }, { name: "マンゴーアイス", p: 10 }
+  ];
+
+  let currentSelectedItems = [];
+
+  function startQuiz() {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+    document.getElementById('result-message').style.display = 'none';
+    document.getElementById('answer-display').style.display = 'none';
+    document.getElementById('show-ans-btn').style.display = 'none';
+    document.getElementById('retry-btn').style.display = 'none';
+    document.getElementById('check-btn').style.display = 'block';
+    document.getElementById('check-btn').innerText = "回答を確認する";
+
+    currentSelectedItems = [...itemPool].sort(() => 0.5 - Math.random()).slice(0, 7);
+    let displayItems = [...currentSelectedItems].sort(() => 0.5 - Math.random());
+    
+    const listContainer = document.getElementById('sortable-list');
+    listContainer.innerHTML = '';
+
+    displayItems.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.className = 'sortable-item';
+      li.draggable = true;
+      li.dataset.priority = item.p;
+      li.innerHTML = `<span class="rank-num">${index + 1}</span><span class="item-text">${item.name}</span>`;
+      li.addEventListener('dragstart', () => li.classList.add('dragging'));
+      li.addEventListener('dragend', () => { li.classList.remove('dragging'); updateNumbers(); });
+      listContainer.appendChild(li);
+    });
+  }
+
+  function updateNumbers() {
+    const nums = document.querySelectorAll('.rank-num');
+    nums.forEach((num, index) => num.innerText = index + 1);
+  }
+
+  function checkAnswer() {
+    const userPriorities = [...document.querySelectorAll('.sortable-item')].map(el => parseInt(el.dataset.priority));
+    
+    let isCorrect = true;
+    for (let i = 0; i < userPriorities.length - 1; i++) {
+      if (userPriorities[i] > userPriorities[i + 1]) {
+        isCorrect = false;
+        break;
+      }
+    }
+
+    const resultDiv = document.getElementById('result-message');
+    const showAnsBtn = document.getElementById('show-ans-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const checkBtn = document.getElementById('check-btn');
+    
+    resultDiv.style.display = 'block';
+
+    if (isCorrect) {
+      resultDiv.className = 'result-success';
+      resultDiv.innerHTML = "✨ 正解です！完璧！";
+      checkBtn.style.display = 'none';
+      showAnsBtn.style.display = 'none';
+      retryBtn.style.display = 'block';
+    } else {
+      resultDiv.className = 'result-error';
+      resultDiv.innerHTML = "❌ 順番が違います<br><small>並び替えてもう一度確認しましょう。</small>";
+      checkBtn.innerText = "もう一度採点する";
+      showAnsBtn.style.display = 'block';
+      retryBtn.style.display = 'block';
+    }
+  }
+
+  function toggleAnswer() {
+    const ansDisplay = document.getElementById('answer-display');
+    const ansList = document.getElementById('answer-list');
+    const showAnsBtn = document.getElementById('show-ans-btn');
+
+    if (ansDisplay.style.display === 'none') {
+      const exampleOrder = [...currentSelectedItems].sort((a, b) => a.p - b.p);
+      ansList.innerHTML = exampleOrder.map((item, i) => 
+        `<div class="answer-item"><span class="answer-rank">${item.p}.</span> ${item.name}</div>`
+      ).join('');
+      ansDisplay.style.display = 'block';
+      showAnsBtn.innerText = "正解を隠す";
+    } else {
+      ansDisplay.style.display = 'none';
+      showAnsBtn.innerText = "正解の例を見る";
+    }
+  }
+
+  // ドラッグ＆ドロップ制御
+  const listContainer = document.getElementById('sortable-list');
+  listContainer.addEventListener('dragover', e => {
+    e.preventDefault();
+    const draggingItem = document.querySelector('.dragging');
+    const siblings = [...listContainer.querySelectorAll('.sortable-item:not(.dragging)')];
+    let nextSibling = siblings.find(sibling => e.clientY <= sibling.offsetTop + sibling.offsetHeight / 2);
+    listContainer.insertBefore(draggingItem, nextSibling);
+  });
+
+  // スマホ用タッチ操作
+  listContainer.addEventListener('touchmove', e => {
+    const draggingItem = document.querySelector('.dragging');
+    if(!draggingItem) return;
+    e.preventDefault();
+    const touch = e.touches[0];
+    const siblings = [...listContainer.querySelectorAll('.sortable-item:not(.dragging)')];
+    let nextSibling = siblings.find(sibling => touch.clientY <= sibling.offsetTop + sibling.offsetHeight / 2);
+    listContainer.insertBefore(draggingItem, nextSibling);
+    updateNumbers();
+  }, { passive: false });
+
+  listContainer.addEventListener('touchstart', e => {
+    const item = e.target.closest('.sortable-item');
+    if(item) item.classList.add('dragging');
+  });
+
+  listContainer.addEventListener('touchend', e => {
+    const item = e.target.closest('.sortable-item');
+    if(item) item.classList.remove('dragging');
+    updateNumbers();
+  });
+</script>
+
+<footer class="footer">
+  <p>KITCHEN NOTE</p>
+</footer>
+
+</body>
+</html>

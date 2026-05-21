@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提供順序</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dark-page">
+
+<a href="index.html#card-order" class="top-button">
+  ← 戻る
+</a>
+
+<h1>提供の順序</h1>
+
+<div class="card">
+  <h2>1. 麺系(お湯のみ)</h2>
+  <p class="warning">お湯を沸かすのに時間がかかるため、最初に準備します。</p>
+</div>
+
+<div class="card">
+  <h2>2. レンジ短時間系(解凍のみ)</h2>
+  <p class="warning">先に短時間のものを解凍するとレンジの渋滞を防ぐことができます。</p>
+  <p>チャンジャ、ベーコン、ソーセージ</p>
+</div>
+
+<div class="card">
+  <h2>3. サイドメニュー</h2>
+  <p class="warning">一番早く提供できるものを先に準備します。</p>
+  <p>ナムル系、キムチ系、野菜系、チャンジャ</p>
+  
+  <button class="btn-detail" onclick="toggleDetail('side-detail', this)">メニュー詳細</button>
+  <div id="side-detail" class="order-detail">
+    <ul class="order-detail-list">
+      <li>キムチ盛り</li>
+      <li>キムチ</li>
+      <li>カクテキ</li>
+      <li>オイキムチ</li>
+      <li>ナムル盛り</li>
+      <li>豆もやし</li>
+      <li>ゼンマイ</li>
+      <li>ほうれん草</li>
+      <li>サラダ</li>
+      <li>サンチュ</li>
+      <li>しおキャベツ</li>
+      <li>チャンジャ</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. 大皿系</h2>
+  <p>ファミリー、バラエティー、ホルモンセット</p>
+</div>
+
+<div class="card">
+  <h2>5. タン系</h2>
+  <p>タン塩、ネギタン</p>
+</div>
+
+<div class="card">
+  <h2>6. 白皿系</h2>
+  <p class="warning">ヒレ肉、豚ロースは先に解凍することでレンジ待ちを減らせます。</p>
+
+  <button class="btn-detail" onclick="toggleDetail('white-detail', this)">メニュー詳細</button>
+  <div id="white-detail" class="order-detail">
+    <ul class="order-detail-list">
+      <li>カルビ</li>
+      <li>上カルビ</li>
+      <li>ロース</li>
+      <li>中落ち</li>
+      <li>ハラミ</li>
+      <li>ヒレ肉</li>
+      <li>豚カル</li>
+      <li>豚ロース</li>
+      <li>生ラム</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>7. 黒皿系</h2>
+  <p class="warning">コブクロ、ナンコツは先に解凍することでレンジ待ちを減らせます。</p>
+
+  <button class="btn-detail" onclick="toggleDetail('black-detail', this)">メニュー詳細</button>
+  <div id="black-detail" class="order-detail">
+    <ul class="order-detail-list">
+      <li>ホルモン</li>
+      <li>牛ホル</li>
+      <li>上ホル</li>
+      <li>ミノ</li>
+      <li>ガツ</li>
+      <li>セセリ</li>
+      <li>トントロ</li>
+      <li>レバー</li>
+      <li>コブクロ</li>
+      <li>ナンコツ</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>8. レンジ長時間系</h2>
+  <p class="warning">後から解凍することで、レンジの渋滞を防ぐことができます。</p>
+  <p>海鮮系、チヂミ、おかゆ</p>
+</div>
+
+<div class="card">
+  <h2>9. 麺系・ビビンバ系・スープ系</h2>
+</div>
+
+<div class="card">
+  <h2>10. アイス</h2>
+</div>
+
+<div class="card">
+  <h2>提供のコツ</h2>
+  <ul class="tips-list">
+    <li><strong class="tips-label">レンジの順番を守る：</strong><br>短時間系→長時間系の順で解凍することで、レンジの渋滞を防げます。</li>
+    <li><strong class="tips-label">役割担当を決める：</strong><br>ビビンバ担当や白皿担当など担当を決めることで、作業効率が向上します。</li>
+  </ul>
+</div>
+
+<script>
+  function toggleDetail(id, btn) {
+    const detail = document.getElementById(id);
+    if (detail.style.display === "block") {
+      detail.style.display = "none";
+      btn.innerText = "メニュー詳細";
+      btn.classList.remove("active");
+    } else {
+      detail.style.display = "block";
+      btn.innerText = "閉じる";
+      btn.classList.add("active");
+    }
+  }
+</script>
+
+<footer class="footer">
+  <p>KITCHEN NOTE</p>
+</footer>
+
+</body>
+</html>

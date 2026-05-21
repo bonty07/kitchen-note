@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>キッチンノート</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    
+    <h1 class="hero-title">キッチンノート</h1>
+    
+    <p class="catch-copy">現場の「わからない」を、即座に解決する。</p>
+    
+    <div class="hero-actions">
+      <!-- コンパクトに調整したボタン -->
+      <a href="search.html" class="btn-primary">メニューを調べる</a>
+      <a href="order.html" class="btn-outline">提供順の確認</a>
+    </div>
+
+    <div class="scroll-down">
+      <span>SCROLL</span>
+      <div class="arrow"></div>
+    </div>
+  </div>
+</header>
+  
+
+  <!-- 学ぶ -->
+
+<section class="section" id="learn">
+
+  <h2>学ぶ</h2>
+
+  <div class="card-container">
+
+    <div class="menu-card" id="card-order">
+
+      <h3>提供順序</h3>
+
+      <p>
+        提供の流れや、
+        注意点を確認できます。
+      </p>
+
+      <a href="order.html" class="button">
+        開く
+      </a>
+
+    </div>
+
+
+    <div class="menu-card" id="card-refill">
+
+      <h3>補充リスト</h3>
+
+      <p>
+        よく使う補充内容を
+        確認できます。
+      </p>
+
+      <a href="refill.html" class="button">
+        開く
+      </a>
+
+    </div>
+
+
+    <div class="menu-card" id="card-thaw">
+
+      <h3>解凍マニュアル</h3>
+
+      <p>
+        解凍時間や
+        注意点を確認できます。
+      </p>
+
+      <a href="thaw.html" class="button">
+        開く
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 調べる -->
+
+<section class="section">
+
+  <h2>調べる</h2>
+
+  <div class="card-container">
+
+    <div class="menu-card" id="card-search">
+
+      <h3>メニュー検索</h3>
+
+      <p>
+        メニュー情報や
+        解凍時間を検索できます。
+      </p>
+
+      <a href="search.html" class="button">
+        開く
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- 確認する -->
+
+<section class="section" id="check">
+
+  <h2>確認する</h2>
+
+  <div class="card-container">
+
+    <div class="menu-card" id="card-checklist">
+
+      <h3>習得チェック</h3>
+
+      <p>
+        覚えた内容を
+        確認できます。
+      </p>
+
+      <a href="checklist.html" class="button">
+        開く
+      </a>
+
+    </div>
+
+
+    <div class="menu-card" id="card-quiz"> <!-- IDを追加 -->
+  <h3>並び替えクイズ</h3>
+  <p>
+    提供順を
+    クイズ形式で確認。
+  </p>
+  <a href="quiz.html" class="button">
+    開く
+  </a>
+</div>
+  </div>
+
+</section>
+
+
+<script>
+ // 戻るボタンで中央にスクロールさせる
+  window.addEventListener('load', () => {
+    if (window.location.hash) {
+      const targetId = window.location.hash;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        setTimeout(() => {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+          // 中央に来たことを強調するエフェクト
+          targetElement.style.transition = "0.5s";
+          targetElement.style.boxShadow = "0 0 20px rgba(153, 27, 27, 0.6)";
+          setTimeout(() => targetElement.style.boxShadow = "", 2000);
+        }, 100);
+      }
+    }
+  });
+</script>
+
+<footer class="footer">
+  <p>KITCHEN NOTE</p>
+</footer>
+
+</body>
+</html>
